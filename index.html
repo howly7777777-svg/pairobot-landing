@@ -1,700 +1,591 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PaiRobot v3.0 - Personal AI Executive Assistant & Meeting Intelligence</title>
-    <meta name="description" content="PaiRobot v3.0: Executive personal AI assistant. 3s meeting voice to actions, 1-tap Apple Reminders & Calendar sync, SynapseOS adaptive dynamic timeline, SoloFinance receipt OCR, and 100% private Mac local AI on Apple Silicon.">
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
-    <style>
-        body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "Noto Sans SC", "Noto Sans JP", "Noto Sans KR", sans-serif;
-            background-color: #070B14;
-            color: #F3F4F6;
-        }
-        .bg-mesh {
-            background-image: 
-                radial-gradient(at 0% 0%, rgba(59, 130, 246, 0.18) 0px, transparent 50%),
-                radial-gradient(at 100% 0%, rgba(16, 185, 129, 0.15) 0px, transparent 50%),
-                radial-gradient(at 50% 50%, rgba(99, 102, 241, 0.12) 0px, transparent 60%);
-        }
-        .glass-card {
-            background: rgba(17, 24, 39, 0.7);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
-        }
-        .glass-card-hover {
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .glass-card-hover:hover {
-            transform: translateY(-4px);
-            border-color: rgba(96, 165, 250, 0.4);
-            box-shadow: 0 20px 40px -15px rgba(59, 130, 246, 0.25);
-        }
-        .text-gradient {
-            background: linear-gradient(135deg, #60A5FA 0%, #34D399 50%, #A78BFA 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-        .pill-badge {
-            background: rgba(59, 130, 246, 0.12);
-            border: 1px solid rgba(96, 165, 250, 0.3);
-            color: #93C5FD;
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <meta name="apple-itunes-app" content="app-id=6763993968">
+  <title>PaiRobot 3.2 — Private Meeting AI &amp; Executive Assistant</title>
+  <meta name="description" content="PaiRobot 3.2 — No-bot private meeting notes, follow-up email drafts, 1-tap Apple Reminders & Calendar landing, Commitment Memory, and optional TLS-pinned VajraHowly Hub local AI acceleration for iPhone, iPad, and Mac.">
+  <link rel="canonical" href="https://howly7777777-svg.github.io/pairobot-landing/">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #070b14;
+      --surface: #111827;
+      --surface-elevated: #172033;
+      --blue: #60a5fa;
+      --blue-soft: rgba(96, 165, 250, 0.14);
+      --emerald: #34d399;
+      --text: #f8fafc;
+      --muted: #b0bfd1;
+      --border: #24324a;
+      --focus: #60a5fa;
+      accent-color: var(--blue);
+      scrollbar-color: #475569 #0c1220;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang TC", "Hiragino Sans", "Apple SD Gothic Neo", sans-serif;
+      background: radial-gradient(circle at 10% 10%, rgba(59, 130, 246, 0.16), transparent 45%),
+                  radial-gradient(circle at 90% 18%, rgba(16, 185, 129, 0.12), transparent 45%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .visually-hidden:where(:not(:focus-within, :active)) {
+      position: absolute !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
+    .skip-link:focus-visible {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      z-index: 100;
+      padding: 10px 16px;
+      border-radius: 10px;
+      background: var(--blue);
+      color: #070b14;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    :where(a:any-link, button, select, summary):focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 3px;
+    }
+    .wrap { max-width: 1020px; margin: 0 auto; padding: 0 20px; }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(7, 11, 20, 0.9);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .header-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .brand-mark {
+      display: inline-grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #3b82f6, #10b981);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 1rem;
+    }
+    .header-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+    nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: 14px; margin: 0; padding: 0; }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+      min-block-size: 28px;
+      display: inline-flex;
+      align-items: center;
+    }
+    nav a:hover { color: var(--blue); }
+    .lang-wrap { display: inline-flex; align-items: center; gap: 8px; }
+    .lang-label { font-size: 0.85rem; color: var(--muted); }
+    .brand-select, .brand-select::picker(select) { appearance: base-select; }
+    .brand-select {
+      background-color: var(--surface-elevated);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 12px;
+      min-block-size: 36px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .brand-select::picker(select) {
+      background-color: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px;
+      color: var(--text);
+    }
+    .brand-select option {
+      padding: 6px 10px;
+      border-radius: 6px;
+      background-color: var(--surface-elevated);
+      color: var(--text);
+    }
+    .brand-select option:hover { background-color: rgba(96, 165, 250, 0.22); }
+    main { padding: 48px 0 60px; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: var(--blue-soft);
+      border: 1px solid rgba(96, 165, 250, 0.42);
+      color: var(--blue);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+    h1 {
+      font-size: clamp(2rem, 4.4vw, 3rem);
+      margin: 18px 0 12px;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+    .lead { color: var(--muted); font-size: 1.08rem; max-width: 70ch; margin: 0 0 26px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 40px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 22px;
+      min-block-size: 44px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.96rem;
+      text-decoration: none;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .btn-primary { background: linear-gradient(135deg, #60a5fa, #34d399); color: #070b14; }
+    .btn-secondary { background: var(--surface-elevated); color: var(--text); border: 1px solid var(--border); }
+    .btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    h2 { color: var(--blue); margin: 42px 0 16px; font-size: 1.4rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+    .card h3 { color: var(--text); margin: 0 0 8px; font-size: 1.05rem; }
+    .card p { margin: 0; color: var(--muted); font-size: 0.94rem; }
+    .faq-list { display: grid; gap: 10px; }
+    details {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 20px;
+    }
+    details[open] { border-color: rgba(96, 165, 250, 0.52); }
+    summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--text);
+      min-block-size: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    details p { margin: 12px 0 0; color: var(--muted); font-size: 0.95rem; }
+    .support-box {
+      background: linear-gradient(135deg, rgba(96, 165, 250, 0.08), rgba(52, 211, 153, 0.06));
+      border: 1px solid rgba(96, 165, 250, 0.42);
+      border-radius: 16px;
+      padding: 24px;
+      margin-top: 36px;
+    }
+    .support-box h2 { margin-top: 0; }
+    a.inline-link { color: var(--emerald); text-decoration: underline; text-underline-offset: 3px; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 44px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-nav { display: flex; flex-wrap: wrap; gap: 18px; margin-bottom: 14px; }
+    .footer-nav a {
+      color: var(--blue);
+      text-decoration: none;
+      font-weight: 600;
+      min-block-size: 28px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .footer-nav a:hover { text-decoration: underline; }
+    @media (pointer: coarse) {
+      nav a, .footer-nav a, .brand-select { min-block-size: 44px; }
+    }
+  </style>
 </head>
-<body class="min-h-screen bg-mesh flex flex-col antialiased selection:bg-blue-600 selection:text-white">
-
-    <!-- Top Navigation -->
-    <header class="sticky top-0 z-50 glass-card border-b border-gray-800/80 px-6 py-4">
-        <div class="max-w-7xl mx-auto flex justify-between items-center">
-            <div class="flex items-center space-x-3">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-emerald-400 flex items-center justify-center font-bold text-white shadow-lg shadow-blue-500/20 text-xl tracking-tight">
-                    P
-                </div>
-                <div>
-                    <span class="text-xl font-bold tracking-tight text-white">PaiRobot</span>
-                    <span class="text-xs px-2 py-0.5 ml-1.5 rounded font-semibold pill-badge">v3.0 Grand Unified</span>
-                </div>
-            </div>
-
-            <!-- Nav Controls -->
-            <div class="flex items-center space-x-4">
-                <div class="relative">
-                    <select id="lang-select" onchange="switchLanguage(this.value)" class="bg-gray-900/90 text-gray-200 text-xs md:text-sm font-medium rounded-lg border border-gray-700 px-3 py-1.5 focus:outline-none focus:border-blue-500 transition-colors">
-                        <option value="en">English (US)</option>
-                        <option value="zh-TW" selected>繁體中文</option>
-                        <option value="zh-CN">简体中文</option>
-                        <option value="ja">日本語</option>
-                        <option value="ko">한국어</option>
-                    </select>
-                </div>
-                <a href="#features" id="nav-features" class="hidden md:inline-block text-sm text-gray-300 hover:text-white transition">Features</a>
-                <a href="#security" id="nav-security" class="hidden md:inline-block text-sm text-gray-300 hover:text-white transition">Local Privacy</a>
-                <a href="./privacy.html" id="nav-privacy" class="text-sm text-gray-300 hover:text-blue-400 transition">Privacy Policy</a>
-                <a href="#download" class="inline-flex items-center px-4 py-1.5 rounded-lg text-xs md:text-sm font-medium bg-blue-600 hover:bg-blue-500 text-white shadow-md shadow-blue-600/30 transition">
-                    <span id="nav-cta">Get Started</span>
-                </a>
-            </div>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden" data-i18n="skip">Skip to main content</a>
+  <header>
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">P</span>
+        <span>PaiRobot</span>
+      </a>
+      <div class="header-controls">
+        <nav aria-label="Primary">
+          <ul>
+            <li><a href="#features" data-i18n="navFeatures">Features</a></li>
+            <li><a href="#hub" data-i18n="navHub">VajraHowly Hub 3.2</a></li>
+            <li><a href="#faq" data-i18n="navFaq">FAQ</a></li>
+            <li><a href="privacy.html" data-i18n="navPrivacy">Privacy</a></li>
+          </ul>
+        </nav>
+        <div class="lang-wrap">
+          <label for="lang-select" class="lang-label" data-i18n="langLabel">Language</label>
+          <select id="lang-select" name="lang" class="brand-select">
+            <option value="en">English</option>
+            <option value="zh-Hant">繁體中文</option>
+            <option value="zh-Hans">简体中文</option>
+            <option value="ja">日本語</option>
+            <option value="ko">한국어</option>
+          </select>
         </div>
-    </header>
+      </div>
+    </div>
+  </header>
 
-    <!-- Hero Section -->
-    <main class="flex-grow">
-        <section class="max-w-6xl mx-auto px-6 pt-16 pb-20 text-center">
-            <!-- Pill Announcement -->
-            <div class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full text-xs font-medium pill-badge mb-8">
-                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                <span id="hero-pill">v3.0 Major Release: Meeting Trio + Dynamic Timeline + Tax Vault</span>
-            </div>
+  <main id="main-content" class="wrap" tabindex="-1">
+    <span class="badge" data-i18n="badge">PaiRobot 3.2 • iPhone, iPad &amp; Mac • Local-First AI</span>
+    <h1 data-i18n="heroTitle">No-Bot Private Meeting Notes, Follow-Up Mail &amp; 1-Tap Tasks</h1>
+    <p class="lead" data-i18n="heroLead">
+      Turn meetings into structured summaries, follow-up email drafts, and confirmed Apple Reminders &amp; Calendar actions in seconds — strictly on your own devices, with optional TLS-pinned VajraHowly Hub local Mac acceleration.
+    </p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://apps.apple.com/app/id6763993968" target="_blank" rel="noopener noreferrer" data-i18n="ctaStore">Download on the App Store (iPhone, iPad &amp; Mac)</a>
+      <a class="btn btn-secondary" href="privacy.html" data-i18n="ctaPrivacy">Read Privacy Policy</a>
+    </div>
 
-            <!-- Main Heading -->
-            <h1 class="text-4xl sm:text-5xl md:text-7xl font-extrabold tracking-tight mb-8 leading-tight">
-                <span id="hero-title-prefix">Not Just Plain Text.</span><br>
-                <span class="text-gradient" id="hero-title-main">Your Executive Personal AI Robot.</span>
-            </h1>
+    <section id="features">
+      <h2 data-i18n="featuresHeading">Built for Real Execution, Not Just Transcripts</h2>
+      <div class="grid">
+        <article class="card">
+          <h3 data-i18n="f1Title">No-Bot Meeting Trio</h3>
+          <p data-i18n="f1Desc">Record or import meetings privately without awkward call bots. Generate structured minutes, email drafts, and prioritized tasks on-device.</p>
+        </article>
+        <article class="card">
+          <h3 data-i18n="f2Title">1-Tap Apple Reminders &amp; Calendar</h3>
+          <p data-i18n="f2Desc">Review and land action items straight into native Apple Reminders, Mail, and Calendar with full user confirmation.</p>
+        </article>
+        <article class="card">
+          <h3 data-i18n="f3Title">Commitment Memory &amp; Today Focus</h3>
+          <p data-i18n="f3Desc">Track promises across meetings, detect schedule conflicts, and surface your highest-priority follow-ups in a calm daily queue.</p>
+        </article>
+        <article class="card">
+          <h3 data-i18n="f4Title">On-Device Receipt &amp; Document OCR</h3>
+          <p data-i18n="f4Desc">Extract text from receipts, whiteboards, and documents locally using Apple Vision without uploading sensitive images to third-party APIs.</p>
+        </article>
+      </div>
+    </section>
 
-            <!-- Subtitle -->
-            <p id="hero-subtitle" class="text-lg md:text-2xl text-gray-300 max-w-4xl mx-auto leading-relaxed font-normal mb-10">
-                Meeting voice to actions in 3 seconds. Automatic schedule collision avoidance. Receipt tax deduction OCR. 100% private Mac local AI on Apple Silicon.
-            </p>
+    <section id="hub">
+      <h2 data-i18n="hubHeading">New in PaiRobot 3.2: Optional VajraHowly Hub 2.0 LAN Bridge</h2>
+      <div class="grid">
+        <article class="card">
+          <h3 data-i18n="h1Title">TLS-Pinned Private Mac Inference</h3>
+          <p data-i18n="h1Desc">OFF by default. Scan a QR code in Settings &gt; AI Engine to pair with your own Mac running VajraHowly Hub over private Wi-Fi (in-RAM zero-retention).</p>
+        </article>
+        <article class="card">
+          <h3 data-i18n="h2Title">Zero Cloud API Keys or CLI Required</h3>
+          <p data-i18n="h2Desc">Accelerate long-meeting synthesis and local vision parsing on your home or office Apple Silicon Mac while preserving automatic offline fallback.</p>
+        </article>
+        <article class="card">
+          <h3 data-i18n="h3Title">5 Full Languages on iOS &amp; macOS</h3>
+          <p data-i18n="h3Desc">Full native support for English, Traditional Chinese, Simplified Chinese, Japanese, and Korean across iPhone, iPad, and Mac.</p>
+        </article>
+      </div>
+    </section>
 
-            <!-- Action Buttons -->
-            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
-                <a href="https://apps.apple.com" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-xl text-base font-semibold bg-white text-gray-900 hover:bg-gray-100 shadow-xl shadow-white/10 transition">
-                    <svg class="w-5 h-5 mr-3 fill-current" viewBox="0 0 24 24"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.37c.62-.75 1.04-1.8 0.92-2.85-.9.04-1.99.6-2.63 1.35-.57.65-1.07 1.72-.94 2.74 1.01.08 2.03-.49 2.65-1.24z"/></svg>
-                    <span id="btn-apple">Download on App Store</span>
-                </a>
-                <a href="./privacy.html" class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-xl text-base font-semibold glass-card text-gray-200 hover:text-white hover:border-gray-500 transition">
-                    <span id="btn-privacy">View Privacy Commitment</span>
-                </a>
-            </div>
+    <section id="faq">
+      <h2 data-i18n="faqHeading">Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details name="pairobot-faq" open>
+          <summary data-i18n="q1">Does PaiRobot join Zoom or Teams calls as a bot?</summary>
+          <p data-i18n="a1">Never. PaiRobot captures and structures meeting notes directly on your own device without inviting third-party recording bots into your meetings.</p>
+        </details>
+        <details name="pairobot-faq">
+          <summary data-i18n="q2">How are PaiRobot Prime subscriptions and lifetime unlocks priced?</summary>
+          <p data-i18n="a2">PaiRobot offers optional PaiRobot Prime Annual and one-time Lifetime Pro upgrades via Apple StoreKit 2. Live regional pricing, currency, and any introductory offer eligibility are loaded directly from the App Store inside the app. Manage or cancel anytime in Apple ID Account Settings.</p>
+        </details>
+        <details name="pairobot-faq">
+          <summary data-i18n="q3">Is VajraHowly Hub required to use PaiRobot 3.2?</summary>
+          <p data-i18n="a3">No. PaiRobot 3.2 works completely standalone on iPhone, iPad, and Mac with on-device processing and demo meeting packs. VajraHowly Hub pairing is 100% optional and disabled by default.</p>
+        </details>
+      </div>
+    </section>
 
-            <!-- Metric Highlights Banner -->
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-5xl mx-auto pt-6 border-t border-gray-800/80">
-                <div class="glass-card rounded-2xl p-5 text-center">
-                    <div class="text-3xl font-extrabold text-blue-400 mb-1">3s</div>
-                    <div class="text-xs text-gray-400 font-medium" id="metric-1">Audio to Action Items</div>
-                </div>
-                <div class="glass-card rounded-2xl p-5 text-center">
-                    <div class="text-3xl font-extrabold text-emerald-400 mb-1">100%</div>
-                    <div class="text-xs text-gray-400 font-medium" id="metric-2">Mac Local AI Privacy</div>
-                </div>
-                <div class="glass-card rounded-2xl p-5 text-center">
-                    <div class="text-3xl font-extrabold text-cyan-400 mb-1">1-Tap</div>
-                    <div class="text-xs text-gray-400 font-medium" id="metric-3">Apple Reminders & Calendar</div>
-                </div>
-                <div class="glass-card rounded-2xl p-5 text-center">
-                    <div class="text-3xl font-extrabold text-amber-400 mb-1">5%</div>
-                    <div class="text-xs text-gray-400 font-medium" id="metric-4">Business Tax OCR Tracker</div>
-                </div>
-            </div>
-        </section>
+    <section class="support-box" aria-labelledby="support-heading">
+      <h2 id="support-heading" data-i18n="supportHeading">Support &amp; Governance</h2>
+      <p data-i18n="supportBody">
+        Need help with PaiRobot (Bundle ID: com.vajrapadma.pairobot), StoreKit billing, or local privacy verification? Reach out anytime:
+      </p>
+      <p>
+        <strong data-i18n="supportEmailLabel">Support Email:</strong>
+        <a class="inline-link" href="mailto:howly7777777@gmail.com">howly7777777@gmail.com</a>
+      </p>
+    </section>
+  </main>
 
-        <!-- Core Feature Pillars Section -->
-        <section id="features" class="max-w-7xl mx-auto px-6 py-20 border-t border-gray-800/80">
-            <div class="text-center max-w-3xl mx-auto mb-16">
-                <h2 class="text-xs font-bold tracking-widest uppercase text-blue-400 mb-3" id="feat-tag">Unified Executive Suite</h2>
-                <h3 class="text-3xl md:text-5xl font-extrabold text-white tracking-tight mb-4" id="feat-heading">Four Pillars of Executive Power</h3>
-                <p class="text-gray-400 text-base md:text-lg" id="feat-subheading">Eliminate operational administrative overhead so leadership can focus entirely on strategic decision-making.</p>
-            </div>
+  <footer>
+    <div class="wrap">
+      <nav class="footer-nav" aria-label="Legal and support">
+        <a href="https://apps.apple.com/app/id6763993968" target="_blank" rel="noopener noreferrer" data-i18n="footStore">App Store</a>
+        <a href="privacy.html" data-i18n="footPrivacy">Privacy Policy</a>
+        <a href="data-governance.html" data-i18n="footGov">Data Governance</a>
+        <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener noreferrer" data-i18n="footEula">Terms of Use (Apple Standard EULA)</a>
+        <a href="mailto:howly7777777@gmail.com" data-i18n="footSupport">Email Support</a>
+      </nav>
+      <p data-i18n="disclaimer">
+        © 2026 VajraHowly • Bundle ID: com.vajrapadma.pairobot • Personal productivity &amp; meeting intelligence software.
+      </p>
+    </div>
+  </footer>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                <!-- Card 1: Meeting Trio -->
-                <div class="glass-card glass-card-hover rounded-3xl p-8 border-l-4 border-l-blue-500 flex flex-col justify-between">
-                    <div>
-                        <div class="inline-flex items-center px-3 py-1 rounded-md text-xs font-semibold bg-blue-500/10 text-blue-400 border border-blue-500/20 mb-6" id="card-1-pill">
-                            Pillar 01 · Voice Intelligence
-                        </div>
-                        <h4 class="text-2xl font-bold text-white mb-4" id="card-1-title">Meeting Intelligence Trio</h4>
-                        <p class="text-gray-300 text-sm md:text-base leading-relaxed mb-6" id="card-1-desc">
-                            Capture audio in real time or import recordings. Within 3 seconds, PaiRobot delivers structured executive minutes, assigns action item owners and deadlines, drafts polished follow-up emails, and syncs directly to Apple Reminders and Calendar.
-                        </p>
-                    </div>
-                    <ul class="space-y-2.5 text-xs md:text-sm text-gray-400 border-t border-gray-800 pt-5">
-                        <li class="flex items-center"><span class="w-1.5 h-1.5 rounded-full bg-blue-400 mr-2.5"></span><span id="card-1-b1">Instant Owner & Deadline Extraction</span></li>
-                        <li class="flex items-center"><span class="w-1.5 h-1.5 rounded-full bg-blue-400 mr-2.5"></span><span id="card-1-b2">CEO Tone Follow-up Email Generator</span></li>
-                        <li class="flex items-center"><span class="w-1.5 h-1.5 rounded-full bg-blue-400 mr-2.5"></span><span id="card-1-b3">EventKit Native Sync (0% manual copying)</span></li>
-                    </ul>
-                </div>
+  <script>
+    const COPY = {
+      en: {
+        title: "PaiRobot 3.2 — Private Meeting AI & Executive Assistant",
+        skip: "Skip to main content",
+        navFeatures: "Features", navHub: "VajraHowly Hub 3.2", navFaq: "FAQ", navPrivacy: "Privacy", langLabel: "Language",
+        badge: "PaiRobot 3.2 • iPhone, iPad & Mac • Local-First AI",
+        heroTitle: "No-Bot Private Meeting Notes, Follow-Up Mail & 1-Tap Tasks",
+        heroLead: "Turn meetings into structured summaries, follow-up email drafts, and confirmed Apple Reminders & Calendar actions in seconds — strictly on your own devices, with optional TLS-pinned VajraHowly Hub local Mac acceleration.",
+        ctaStore: "Download on the App Store (iPhone, iPad & Mac)",
+        ctaPrivacy: "Read Privacy Policy",
+        featuresHeading: "Built for Real Execution, Not Just Transcripts",
+        f1Title: "No-Bot Meeting Trio",
+        f1Desc: "Record or import meetings privately without awkward call bots. Generate structured minutes, email drafts, and prioritized tasks on-device.",
+        f2Title: "1-Tap Apple Reminders & Calendar",
+        f2Desc: "Review and land action items straight into native Apple Reminders, Mail, and Calendar with full user confirmation.",
+        f3Title: "Commitment Memory & Today Focus",
+        f3Desc: "Track promises across meetings, detect schedule conflicts, and surface your highest-priority follow-ups in a calm daily queue.",
+        f4Title: "On-Device Receipt & Document OCR",
+        f4Desc: "Extract text from receipts, whiteboards, and documents locally using Apple Vision without uploading sensitive images to third-party APIs.",
+        hubHeading: "New in PaiRobot 3.2: Optional VajraHowly Hub 2.0 LAN Bridge",
+        h1Title: "TLS-Pinned Private Mac Inference",
+        h1Desc: "OFF by default. Scan a QR code in Settings > AI Engine to pair with your own Mac running VajraHowly Hub over private Wi-Fi (in-RAM zero-retention).",
+        h2Title: "Zero Cloud API Keys or CLI Required",
+        h2Desc: "Accelerate long-meeting synthesis and local vision parsing on your home or office Apple Silicon Mac while preserving automatic offline fallback.",
+        h3Title: "5 Full Languages on iOS & macOS",
+        h3Desc: "Full native support for English, Traditional Chinese, Simplified Chinese, Japanese, and Korean across iPhone, iPad, and Mac.",
+        faqHeading: "Frequently Asked Questions",
+        q1: "Does PaiRobot join Zoom or Teams calls as a bot?",
+        a1: "Never. PaiRobot captures and structures meeting notes directly on your own device without inviting third-party recording bots into your meetings.",
+        q2: "How are PaiRobot Prime subscriptions and lifetime unlocks priced?",
+        a2: "PaiRobot offers optional PaiRobot Prime Annual and one-time Lifetime Pro upgrades via Apple StoreKit 2. Live regional pricing, currency, and any introductory offer eligibility are loaded directly from the App Store inside the app. Manage or cancel anytime in Apple ID Account Settings.",
+        q3: "Is VajraHowly Hub required to use PaiRobot 3.2?",
+        a3: "No. PaiRobot 3.2 works completely standalone on iPhone, iPad, and Mac with on-device processing and demo meeting packs. VajraHowly Hub pairing is 100% optional and disabled by default.",
+        supportHeading: "Support & Governance",
+        supportBody: "Need help with PaiRobot (Bundle ID: com.vajrapadma.pairobot), StoreKit billing, or local privacy verification? Reach out anytime:",
+        supportEmailLabel: "Support Email:",
+        footStore: "App Store", footPrivacy: "Privacy Policy", footGov: "Data Governance", footEula: "Terms of Use (Apple Standard EULA)", footSupport: "Email Support",
+        disclaimer: "© 2026 VajraHowly • Bundle ID: com.vajrapadma.pairobot • Personal productivity & meeting intelligence software."
+      },
+      "zh-Hant": {
+        title: "PaiRobot 3.2 — 本機隱私 AI 會議記錄與執行助理",
+        skip: "跳至主要內容",
+        navFeatures: "核心功能", navHub: "VajraHowly Hub 3.2", navFaq: "常見問題", navPrivacy: "隱私權政策", langLabel: "語言",
+        badge: "PaiRobot 3.2 • iPhone / iPad / Mac • 本機優先 AI",
+        heroTitle: "無機器人私密會議記錄、郵件草稿與一鍵待辦落地",
+        heroLead: "數秒內將會議轉化為結構化摘要、跟進信件草稿與經確認的 Apple 提醒事項及行事曆行程——全程優先於本機執行，並可選配 TLS 憑證釘選 VajraHowly Hub 私人區網 Mac 加速。",
+        ctaStore: "前往 App Store 下載（iPhone / iPad / Mac）",
+        ctaPrivacy: "檢視隱私權政策",
+        featuresHeading: "為真實落地執行而生，不只是逐字稿",
+        f1Title: "無機器人會議三件套",
+        f1Desc: "免放尷尬的雲端錄音機器人進會議室，於本機即可生成精簡紀要、跟進郵件草稿與優先行動清單。",
+        f2Title: "一鍵落地 Apple 提醒事項與行事曆",
+        f2Desc: "經您逐項確認後，直接寫入原生 Apple 提醒事項、郵件與行事曆，無須複製貼上。",
+        f3Title: "承諾記憶庫與今日焦點",
+        f3Desc: "跨會議自動追蹤未完成承諾、偵測行程衝突，於清爽的每日佇列聚焦最重要跟進。",
+        f4Title: "本機發票與文件 Vision OCR",
+        f4Desc: "使用 Apple Vision 於本機辨識收據、白板與文件文字，敏感畫面不上傳第三方伺服器。",
+        hubHeading: "PaiRobot 3.2 全新升級：選配 VajraHowly Hub 2.0 私人區網橋接",
+        h1Title: "TLS 憑證釘選私人 Mac 推論",
+        h1Desc: "預設完全關閉。於設定 > AI 引擎掃碼即可在自家 Wi-Fi 配對您的 Mac（記憶體零落盤），加速長會議摘要與視覺解析。",
+        h2Title: "免雲端 API 金鑰、免命令列設定",
+        h2Desc: "善用家中或辦公室 Apple 晶片 Mac 算力，外出離線時自動平滑退回裝置端引擎。",
+        h3Title: "iOS 與 macOS 5 國完整語系",
+        h3Desc: "全面支援繁體中文、簡體中文、英文、日文與韓文，跨裝置無縫體驗。",
+        faqHeading: "常見問題",
+        q1: "PaiRobot 會派機器人加入 Zoom 或 Teams 會議嗎？",
+        a1: "絕不。PaiRobot 直接於您的裝置本機錄製與整理會議筆記，不會邀請任何第三方機器人進入會議。",
+        q2: "PaiRobot Prime 訂閱與終身買斷如何計價？",
+        a2: "App 內透過 Apple StoreKit 2 提供 PaiRobot Prime 年訂與一次買斷終身版，實際地區價格、幣別與試用資格皆即時由 App Store 載入顯示，並可隨時於 Apple ID 帳號設定管理或取消。",
+        q3: "使用 PaiRobot 3.2 必須安裝 VajraHowly Hub 嗎？",
+        a3: "不需要。PaiRobot 3.2 預設即完全獨立於本機運作並內建示範會議包；VajraHowly Hub 連結為 100% 選用加速功能。",
+        supportHeading: "支援與資料治理",
+        supportBody: "若對 PaiRobot（Bundle ID: com.vajrapadma.pairobot）、StoreKit 購買或隱私驗證有疑問，歡迎來信：",
+        supportEmailLabel: "支援信箱：",
+        footStore: "App Store 下載", footPrivacy: "隱私權政策", footGov: "資料治理", footEula: "使用條款（Apple 標準 EULA）", footSupport: "聯絡支援",
+        disclaimer: "© 2026 VajraHowly • Bundle ID: com.vajrapadma.pairobot • 個人生產力與私密會議情報軟體。"
+      },
+      "zh-Hans": {
+        title: "PaiRobot 3.2 — 本机隐私 AI 会议纪要与执行助理",
+        skip: "跳至主要内容",
+        navFeatures: "核心功能", navHub: "VajraHowly Hub 3.2", navFaq: "常见问题", navPrivacy: "隐私政策", langLabel: "语言",
+        badge: "PaiRobot 3.2 • iPhone / iPad / Mac • 本机优先 AI",
+        heroTitle: "无机器人私密会议纪要、邮件草稿与一键待办落地",
+        heroLead: "数秒内将会议转化为结构化纪要、跟进邮件草稿与经确认的 Apple 提醒事项和日历日程——优先于本机执行，并可选配 TLS 证书固定 VajraHowly Hub 私有局域网 Mac 加速。",
+        ctaStore: "前往 App Store 下载（iPhone / iPad / Mac）",
+        ctaPrivacy: "查看隐私政策",
+        featuresHeading: "为真实落地执行而生，不只是逐字稿",
+        f1Title: "无机器人会议三件套",
+        f1Desc: "不邀请尴尬的云端机器人进会，本机即可生成结构化纪要、跟进邮件草稿与待办清单。",
+        f2Title: "一键落地 Apple 提醒事项与日历",
+        f2Desc: "经您确认后直接写入原生 Apple 提醒事项、邮件与日历，告别复制粘贴。",
+        f3Title: "承诺记忆库与今日焦点",
+        f3Desc: "跨会议追踪未完成承诺、避让日程冲突，在清晰的每日队列中专注高优事项。",
+        f4Title: "本机票据与文档 Vision OCR",
+        f4Desc: "使用 Apple Vision 在本机识别票据、白板与文档文字，敏感图片不上传第三方云端。",
+        hubHeading: "PaiRobot 3.2 全新升级：选配 VajraHowly Hub 2.0 局域网桥接",
+        h1Title: "TLS 证书固定私有 Mac 推理",
+        h1Desc: "默认关闭。在设置 > AI 引擎扫码即可在局域网配对自有 Mac（内存零落盘），加速长会议摘要与视觉解析。",
+        h2Title: "免云端 API 密钥、免命令行配置",
+        h2Desc: "复用自有 Apple 芯片 Mac 算力，外出离线时自动无缝回退端侧处理。",
+        h3Title: "iOS 与 macOS 5 国完整语言",
+        h3Desc: "完整支持简体中文、繁体中文、英文、日文与韩文，全平台一致体验。",
+        faqHeading: "常见问题",
+        q1: "PaiRobot 会派机器人加入 Zoom 或 Teams 会议吗？",
+        a1: "不会。PaiRobot 直接在您的本机记录和整理会议内容，绝不向会议室拉入第三方机器人。",
+        q2: "PaiRobot Prime 订阅与终身买断如何定价？",
+        a2: "应用内通过 Apple StoreKit 2 提供 PaiRobot Prime 年度订阅与终身买断，实时地区价格与试用资格由 App Store 直接显示，可随时于 Apple ID 设置管理或取消。",
+        q3: "使用 PaiRobot 3.2 必须配合 VajraHowly Hub 吗？",
+        a3: "不需要。PaiRobot 3.2 默认完全独立于本机运行，VajraHowly Hub 连接为可选加速功能。",
+        supportHeading: "支持与数据治理",
+        supportBody: "如对 PaiRobot（Bundle ID: com.vajrapadma.pairobot）、StoreKit 购买或隐私验证有疑问，请联系：",
+        supportEmailLabel: "支持邮箱：",
+        footStore: "App Store 下载", footPrivacy: "隐私政策", footGov: "数据治理", footEula: "使用条款（Apple 标准 EULA）", footSupport: "联系支持",
+        disclaimer: "© 2026 VajraHowly • Bundle ID: com.vajrapadma.pairobot • 个人效率与私密会议情报软件。"
+      },
+      ja: {
+        title: "PaiRobot 3.2 — ボット不要のオフラインAI議事録＆秘書",
+        skip: "メインコンテンツへ移動",
+        navFeatures: "主な機能", navHub: "VajraHowly Hub 3.2", navFaq: "よくある質問", navPrivacy: "プライバシー", langLabel: "言語",
+        badge: "PaiRobot 3.2 • iPhone / iPad / Mac • ローカル優先AI",
+        heroTitle: "ボット不要のプライベート議事録・メール下書き・ワンタップタスク化",
+        heroLead: "会議内容を数秒で議事録・フォローメール下書き・Apple リマインダー／カレンダー登録へ変換。端末内処理を基本とし、任意のTLS固定暗号 VajraHowly Hub で自宅MacのローカルAI加速にも対応。",
+        ctaStore: "App Store でダウンロード（iPhone / iPad / Mac）",
+        ctaPrivacy: "プライバシーポリシーを読む",
+        featuresHeading: "文字起こしで終わらせない実行力",
+        f1Title: "ボット不要の会議3点セット",
+        f1Desc: "気まずい録音ボットを会議に呼ばず、端末内で要約・メール下書き・行動リストを生成します。",
+        f2Title: "Apple リマインダー＆カレンダーへワンタップ反映",
+        f2Desc: "確認のうえ純正リマインダー・メール・カレンダーへ即座に登録できます。",
+        f3Title: "コミットメント記憶＆今日のフォーカス",
+        f3Desc: "複数会議にまたがる約束事や予定衝突を整理し、優先タスクを見逃しません。",
+        f4Title: "端末内 Vision OCR",
+        f4Desc: "領収書・ホワイトボード・書類の文字認識をApple Visionで端末内完結。",
+        hubHeading: "PaiRobot 3.2 新機能：任意の VajraHowly Hub 2.0 LAN 連携",
+        h1Title: "TLS証明書固定のプライベートMac推論",
+        h1Desc: "既定はオフ。設定 > AIエンジンでQRスキャンするだけで自宅Mac（RAMゼロ保持）と安全に接続できます。",
+        h2Title: "クラウドAPIキー・CLI設定不要",
+        h2Desc: "自宅やオフィスのApple Silicon Macで長時間議事録要約を高速化し、オフライン時は自動フォールバックします。",
+        h3Title: "5言語フル対応（iOS & macOS）",
+        h3Desc: "日本語・英語・繁体字・簡体字・韓国語をiPhone・iPad・Mac全体でサポート。",
+        faqHeading: "よくある質問",
+        q1: "Zoom や Teams に録音ボットとして参加しますか？",
+        a1: "いいえ。第三者ボットを会議に参加させず、ご自身の端末上で記録・整理します。",
+        q2: "PaiRobot Prime の料金はどこで確認できますか？",
+        a2: "年額プランと買い切り版の最新地域価格・無料体験条件はアプリ内の Apple StoreKit 2 から App Store の実売価格が表示されます。",
+        q3: "VajraHowly Hub がないと使えませんか？",
+        a3: "いいえ。PaiRobot 3.2 単体で完全動作します。Hub 連携は既定オフの任意機能です。",
+        supportHeading: "サポート＆データガバナンス",
+        supportBody: "PaiRobot（Bundle ID: com.vajrapadma.pairobot）に関するお問い合わせはこちら：",
+        supportEmailLabel: "サポートメール：",
+        footStore: "App Store", footPrivacy: "プライバシーポリシー", footGov: "データガバナンス", footEula: "利用規約（Apple 標準 EULA）", footSupport: "メールサポート",
+        disclaimer: "© 2026 VajraHowly • Bundle ID: com.vajrapadma.pairobot • パーソナル生産性＆プライベート議事録ソフトウェア。"
+      },
+      ko: {
+        title: "PaiRobot 3.2 — 봇 없는 프라이빗 회의 AI 비서",
+        skip: "본문으로 건너뛰기",
+        navFeatures: "핵심 기능", navHub: "VajraHowly Hub 3.2", navFaq: "자주 묻는 질문", navPrivacy: "개인정보", langLabel: "언어",
+        badge: "PaiRobot 3.2 • iPhone · iPad · Mac • 로컬 우선 AI",
+        heroTitle: "봇 없는 프라이빗 회의록·후속 이메일·원탭 할 일 연동",
+        heroLead: "회의 내용을 몇 초 만에 구조화 요약, 이메일 초안, Apple 미리 알림·캘린더 일정으로 전환합니다. 기기 내 처리를 기본으로 하며 선택형 TLS 고정 VajraHowly Hub 로컬 Mac 가속을 지원합니다.",
+        ctaStore: "App Store에서 다운로드 (iPhone · iPad · Mac)",
+        ctaPrivacy: "개인정보 처리방침 보기",
+        featuresHeading: "단순 받아쓰기를 넘어 실제 실행까지",
+        f1Title: "봇 없는 회의 요약 3종 세트",
+        f1Desc: "회의에 어색한 녹음 봇을 초대하지 않고 기기 내에서 회의록, 이메일 초안, 실행 과제를 생성합니다.",
+        f2Title: "Apple 미리 알림·캘린더 원탭 등록",
+        f2Desc: "사용자 확인 후 네이티브 미리 알림, 메일, 캘린더에 즉시 반영합니다.",
+        f3Title: "약속 기억 DB 및 오늘의 포커스",
+        f3Desc: "회의 간 약속 사항과 일정 충돌을 추적해 핵심 후속 조치에 집중할 수 있습니다.",
+        f4Title: "온디바이스 영수증·문서 Vision OCR",
+        f4Desc: "영수증, 화이트보드, 문서 텍스트를 Apple Vision으로 로컬 추출합니다.",
+        hubHeading: "PaiRobot 3.2 신규: 선택형 VajraHowly Hub 2.0 LAN 브리지",
+        h1Title: "TLS 인증서 고정 개인 Mac 추론",
+        h1Desc: "기본 비활성. 설정 > AI 엔진에서 QR 스캔만으로 사설 Wi-Fi의 개인 Mac(RAM 무저장)과 안전하게 연결합니다.",
+        h2Title: "클라우드 API 키·CLI 설정 불필요",
+        h2Desc: "Apple Silicon Mac으로 긴 회의 요약과 이미지 분석을 가속하며 오프라인 시 기기 내 처리로 자동 전환합니다.",
+        h3Title: "iOS · macOS 5개 언어 완비",
+        h3Desc: "한국어, 영어, 번체·간체 중국어, 일본어를 iPhone·iPad·Mac에서 완벽 지원합니다.",
+        faqHeading: "자주 묻는 질문",
+        q1: "Zoom이나 Teams 회의에 봇이 입장하나요?",
+        a1: "아니요. 외부 봇 없이 사용자 기기에서 직접 회의 내용을 정리합니다.",
+        q2: "PaiRobot Prime 구독 및 평생 이용권 가격은 어떻게 확인하나요?",
+        a2: "연간 구독과 평생 이용권의 실시간 지역 가격 및 혜택은 앱 내 Apple StoreKit 2를 통해 App Store에서 직접 표시됩니다.",
+        q3: "VajraHowly Hub가 필수인가요?",
+        a3: "아니요. PaiRobot 3.2는 단독으로 완벽히 동작하며 Hub 연동은 선택 기능입니다.",
+        supportHeading: "지원 및 데이터 거버넌스",
+        supportBody: "PaiRobot(Bundle ID: com.vajrapadma.pairobot) 관련 문의는 아래로 연락해 주세요:",
+        supportEmailLabel: "지원 이메일:",
+        footStore: "App Store", footPrivacy: "개인정보 처리방침", footGov: "데이터 거버넌스", footEula: "이용약관 (Apple 표준 EULA)", footSupport: "이메일 지원",
+        disclaimer: "© 2026 VajraHowly • Bundle ID: com.vajrapadma.pairobot • 개인 생산성 및 프라이빗 회의 인텔리전스 소프트웨어."
+      }
+    };
 
-                <!-- Card 2: SynapseOS Timeline -->
-                <div class="glass-card glass-card-hover rounded-3xl p-8 border-l-4 border-l-emerald-500 flex flex-col justify-between">
-                    <div>
-                        <div class="inline-flex items-center px-3 py-1 rounded-md text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 mb-6" id="card-2-pill">
-                            Pillar 02 · Adaptive Scheduling
-                        </div>
-                        <h4 class="text-2xl font-bold text-white mb-4" id="card-2-title">SynapseOS Dynamic Timeline</h4>
-                        <p class="text-gray-300 text-sm md:text-base leading-relaxed mb-6" id="card-2-desc">
-                            Fixed meetings in your calendar are immutable. SynapseOS inspects your schedule, warns of collision risks, and intelligently routes tasks into open focus blocks while tracking your daily energy workload to prevent executive fatigue.
-                        </p>
-                    </div>
-                    <ul class="space-y-2.5 text-xs md:text-sm text-gray-400 border-t border-gray-800 pt-5">
-                        <li class="flex items-center"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400 mr-2.5"></span><span id="card-2-b1">Calendar Collision Avoidance Engine</span></li>
-                        <li class="flex items-center"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400 mr-2.5"></span><span id="card-2-b2">Real-time Energy Load Percentage Gauge</span></li>
-                        <li class="flex items-center"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400 mr-2.5"></span><span id="card-2-b3">25-Minute Immersive Pomodoro Focus</span></li>
-                    </ul>
-                </div>
-
-                <!-- Card 3: SoloFinance Vision OCR -->
-                <div class="glass-card glass-card-hover rounded-3xl p-8 border-l-4 border-l-amber-500 flex flex-col justify-between">
-                    <div>
-                        <div class="inline-flex items-center px-3 py-1 rounded-md text-xs font-semibold bg-amber-500/10 text-amber-400 border border-amber-500/20 mb-6" id="card-3-pill">
-                            Pillar 03 · Vision Tax Vault
-                        </div>
-                        <h4 class="text-2xl font-bold text-white mb-4" id="card-3-title">SoloFinance Vision OCR</h4>
-                        <p class="text-gray-300 text-sm md:text-base leading-relaxed mb-6" id="card-3-desc">
-                            Snap receipts on business trips. Apple Vision scans vendor, date, and amount on-device in 1 second. Automatically classifies eligible 5% business tax deductions and produces CPA-compliant PDF and CSV reports for finance teams.
-                        </p>
-                    </div>
-                    <ul class="space-y-2.5 text-xs md:text-sm text-gray-400 border-t border-gray-800 pt-5">
-                        <li class="flex items-center"><span class="w-1.5 h-1.5 rounded-full bg-amber-400 mr-2.5"></span><span id="card-3-b1">Apple Vision On-Device 1-Second Recognition</span></li>
-                        <li class="flex items-center"><span class="w-1.5 h-1.5 rounded-full bg-amber-400 mr-2.5"></span><span id="card-3-b2">5% Value-Added Tax Deductible Accounting</span></li>
-                        <li class="flex items-center"><span class="w-1.5 h-1.5 rounded-full bg-amber-400 mr-2.5"></span><span id="card-3-b3">Official CPA-Ready PDF and CSV Export</span></li>
-                    </ul>
-                </div>
-
-                <!-- Card 4: Mac Host & Local AI -->
-                <div class="glass-card glass-card-hover rounded-3xl p-8 border-l-4 border-l-purple-500 flex flex-col justify-between">
-                    <div>
-                        <div class="inline-flex items-center px-3 py-1 rounded-md text-xs font-semibold bg-purple-500/10 text-purple-400 border border-purple-500/20 mb-6" id="card-4-pill">
-                            Pillar 04 · Sovereign Privacy
-                        </div>
-                        <h4 class="text-2xl font-bold text-white mb-4" id="card-4-title">100% Private Mac Host Local AI</h4>
-                        <p class="text-gray-300 text-sm md:text-base leading-relaxed mb-6" id="card-4-desc">
-                            Pair your iPhone with your Mac desk host. Leverage Apple Silicon and local Ollama (Llama 3 / Mistral) for heavy AI analysis. Commercial contracts and strategic minutes never touch third-party cloud servers.
-                        </p>
-                    </div>
-                    <ul class="space-y-2.5 text-xs md:text-sm text-gray-400 border-t border-gray-800 pt-5">
-                        <li class="flex items-center"><span class="w-1.5 h-1.5 rounded-full bg-purple-400 mr-2.5"></span><span id="card-4-b1">Zero Cloud Data Leaks Guaranteed</span></li>
-                        <li class="flex items-center"><span class="w-1.5 h-1.5 rounded-full bg-purple-400 mr-2.5"></span><span id="card-4-b2">Local Ollama Neural Processing on Apple Silicon</span></li>
-                        <li class="flex items-center"><span class="w-1.5 h-1.5 rounded-full bg-purple-400 mr-2.5"></span><span id="card-4-b3">256-bit Secure Enclave Biometric Vault</span></li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-
-        <!-- Security & Local-First Architecture Comparison -->
-        <section id="security" class="max-w-6xl mx-auto px-6 py-20 border-t border-gray-800/80">
-            <div class="glass-card rounded-3xl p-8 md:p-12 border border-blue-500/20 relative overflow-hidden">
-                <div class="max-w-3xl">
-                    <span class="text-xs font-bold tracking-widest uppercase text-blue-400 mb-2 block" id="sec-tag">Privacy Sovereign Architecture</span>
-                    <h3 class="text-2xl md:text-4xl font-extrabold text-white mb-6" id="sec-title">Enterprise Confidentiality by Design</h3>
-                    <p class="text-gray-300 text-sm md:text-base leading-relaxed mb-8" id="sec-desc">
-                        Conventional AI apps route sensitive audio recordings and internal documents through multitenant public cloud servers, creating severe compliance risks. PaiRobot is built local-first: all sensitive audio, calendar items, and tax receipts remain strictly within your personal Apple devices.
-                    </p>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-left">
-                        <div class="bg-gray-900/80 rounded-xl p-4 border border-gray-800">
-                            <div class="font-bold text-white text-sm mb-1" id="sec-point-1-title">Local Peer-to-Peer Pairing</div>
-                            <div class="text-xs text-gray-400" id="sec-point-1-desc">iPhone and Mac communicate over secure local Wi-Fi / LAN without cloud intermediaries.</div>
-                        </div>
-                        <div class="bg-gray-900/80 rounded-xl p-4 border border-gray-800">
-                            <div class="font-bold text-white text-sm mb-1" id="sec-point-2-title">Apple App Sandbox Strict Isolation</div>
-                            <div class="text-xs text-gray-400" id="sec-point-2-desc">Strict compliance with App Store Guideline 2.4.5(i) via App-Scoped Bookmarks.</div>
-                        </div>
-                        <div class="bg-gray-900/80 rounded-xl p-4 border border-gray-800">
-                            <div class="font-bold text-white text-sm mb-1" id="sec-point-3-title">Bring Your Own Key (BYOK)</div>
-                            <div class="text-xs text-gray-400" id="sec-point-3-desc">If using cloud LLMs, your personal API keys are encrypted locally and never sent to our servers.</div>
-                        </div>
-                        <div class="bg-gray-900/80 rounded-xl p-4 border border-gray-800">
-                            <div class="font-bold text-white text-sm mb-1" id="sec-point-4-title">No User Data Resale or Mining</div>
-                            <div class="text-xs text-gray-400" id="sec-point-4-desc">Zero tracking SDKs, zero data broker transmission, and zero model training on your data.</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Download & Universal Support Section -->
-        <section id="download" class="max-w-4xl mx-auto px-6 py-20 text-center">
-            <h3 class="text-3xl md:text-5xl font-extrabold text-white mb-6 tracking-tight" id="dl-title">Available on iOS & macOS</h3>
-            <p class="text-gray-300 text-base md:text-lg mb-10 max-w-2xl mx-auto" id="dl-subtitle">
-                Purchase once with Universal Purchase and deploy across your iPhone, iPad, and Mac. Start your 30-day full-feature free trial today.
-            </p>
-            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-                <a href="https://apps.apple.com" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-xl text-base font-semibold bg-blue-600 hover:bg-blue-500 text-white shadow-lg shadow-blue-600/30 transition">
-                    <span id="dl-cta">Start 30-Day Free Trial</span>
-                </a>
-                <a href="./privacy.html" class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-xl text-base font-semibold glass-card text-gray-200 hover:text-white transition">
-                    <span id="dl-privacy">Read Privacy Policy</span>
-                </a>
-            </div>
-        </section>
-    </main>
-
-    <!-- Footer -->
-    <footer class="glass-card border-t border-gray-800/80 py-10 px-6 mt-12">
-        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
-            <div class="flex items-center space-x-3">
-                <div class="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center font-bold text-white text-sm">P</div>
-                <span class="text-sm font-semibold text-gray-200">PaiRobot · Vajrapadma Development</span>
-            </div>
-            <div class="flex flex-wrap items-center justify-center gap-6 text-xs text-gray-400">
-                <a href="#features" class="hover:text-white transition" id="footer-feat">Features</a>
-                <a href="#security" class="hover:text-white transition" id="footer-sec">Security</a>
-                <a href="./privacy.html" class="hover:text-blue-400 transition" id="footer-priv">Privacy Policy</a>
-                <a href="mailto:howly7777777@gmail.com" class="hover:text-white transition">Support: howly7777777@gmail.com</a>
-            </div>
-            <div class="text-xs text-gray-500">
-                &copy; 2026 Vajrapadma. All rights reserved.
-            </div>
-        </div>
-    </footer>
-
-    <!-- Multilingual Reactive Script -->
-    <script>
-        const translations = {
-            'zh-TW': {
-                navFeatures: '核心功能',
-                navSecurity: '本地隱私',
-                navPrivacy: '隱私權政策',
-                navCta: '立即體驗',
-                heroPill: 'v3.0 重大升級：會議戰情 + 動態排程 + 報稅金庫',
-                heroTitlePrefix: '不只是文字生成。',
-                heroTitleMain: '您的全維個人 AI 幕僚。',
-                heroSubtitle: '會議語音 3 秒自動理清待辦。行事曆衝突智能避讓。拍立得發票 5% 營業稅 OCR 扣抵。支援 Mac 本地離線大模型，隱私零外洩。',
-                btnApple: '前往 App Store 下載',
-                btnPrivacy: '查看隱私保護承諾',
-                metric1: '語音 3 秒極速拆解行動項',
-                metric2: 'Mac 本地離線大模型隱私',
-                metric3: '一鍵同步 Apple 提醒與行事曆',
-                metric4: '拍立得發票 5% 營業稅扣抵',
-                featTag: '全維高管核心架構',
-                featHeading: '四大旗艦核心戰力',
-                featSubheading: '徹底解放瑣碎的行政排程與記帳負擔，讓企業高管專注於最高價值的決策。',
-                card1Pill: '戰力 01 · 語音會議戰情',
-                card1Title: '會議戰情三件套',
-                card1Desc: '實時錄音或音訊匯入，3 秒內自動輸出結構化會議逐字稿、提取負責人與截止日、產出高管語氣 Follow-up 信件，並一鍵自動落地至 Apple 原生提醒事項與行事曆。',
-                card1B1: '智能標註負責人與截止期限',
-                card1B2: '即時產出執行長級追蹤信草稿',
-                card1B3: 'EventKit 原生同步（零手動複製）',
-                card2Pill: '戰力 02 · 自適應時間軸',
-                card2Title: 'SynapseOS 動態排程',
-                card2Desc: '固定會議無法變動？SynapseOS 自動偵測行事曆衝突，在會議空檔中智慧插入待辦任務，並計算每日精力負荷儀表板，搭配 25 分鐘番茄鐘沉浸專注。',
-                card2B1: '行事曆會議衝突智能避讓引擎',
-                card2B2: '精力負荷即時監控儀表板',
-                card2B3: '25 分鐘沉浸式深度專注番茄鐘',
-                card3Pill: '戰力 03 · 報稅視覺金庫',
-                card3Title: 'SoloFinance 發票 OCR',
-                card3Desc: '出差宴客發票拍照，Apple Vision 端側 1 秒精準讀取店家、日期與金額，自動歸入 5% 營業稅扣抵額度，一鍵匯出會計標準 PDF 與 CSV 報稅明細。',
-                card3B1: 'Apple Vision 本機端側 1 秒極速辨識',
-                card3B2: '5% 營業稅扣抵自動試算與累計',
-                card3B3: '會計師專用標準 PDF / CSV 匯出',
-                card4Pill: '戰力 04 · 本地數據主權',
-                card4Title: 'Mac 幕僚主機離線 AI',
-                card4Desc: 'iPhone 外出捕獲語音與單據，桌上 Mac 自動接棒重負載 AI 分析。支援 Apple Silicon 本地 Ollama 離線大模型，商業合約與機密會議永不上傳第三方雲端。',
-                card4B1: '100% 本地端離線大模型零外洩',
-                card4B2: 'Apple Silicon 神經引擎原生加速',
-                card4B3: '256 位元硬體金庫與生物辨識保護',
-                secTag: '數據隱私自主架構',
-                secTitle: '從底層設計捍衛企業最高機密',
-                secDesc: '一般的 AI 軟體將語音與商業檔案上傳至多租戶公有雲，存在嚴重的資安與外洩風險。PaiRobot 採取本機優先 (Local-First) 架構，所有機密資料與單據牢牢鎖在您的個人 Apple 設備中。',
-                secPoint1Title: '區域網路點對點安全連線',
-                secPoint1Desc: 'iPhone 與 Mac 透過本地 Wi-Fi / LAN 加密傳輸，不經過任何雲端中繼。',
-                secPoint2Title: '嚴格遵循 Apple 沙盒隔離',
-                secPoint2Desc: '完全符合 Guideline 2.4.5(i)，採用 App-Scoped Bookmarks 與容器目錄。',
-                secPoint3Title: '自帶金鑰 (BYOK) 架構',
-                secPoint3Desc: '若使用第三方大模型，API 金鑰存放於本機硬體安全晶片，絕不上傳本軟體伺服器。',
-                secPoint4Title: '絕不轉售或訓練用戶數據',
-                secPoint4Desc: '零第三方追蹤 SDK，零廣告聯盟回傳，絕不將您的資料用於任何模型訓練。',
-                dlTitle: 'iOS 與 macOS 雙端同步升級',
-                dlSubtitle: '支援 Universal Purchase 通用購買，一次解鎖 iPhone、iPad 與 Mac 完整功能。立即開啟 30 天全功能免費體驗。',
-                dlCta: '開啟 30 天免費體驗',
-                dlPrivacy: '查閱完整隱私權政策',
-                footerFeat: '核心功能',
-                footerSec: '安全隱私',
-                footerPriv: '隱私權政策'
-            },
-            'zh-CN': {
-                navFeatures: '核心功能',
-                navSecurity: '本地隐私',
-                navPrivacy: '隐私政策',
-                navCta: '立即体验',
-                heroPill: 'v3.0 重大升级：会议战情 + 动态日程 + 报税金库',
-                heroTitlePrefix: '不只是文本生成。',
-                heroTitleMain: '您的全维个人 AI 幕僚。',
-                heroSubtitle: '会议语音 3 秒自动理清待办。日历冲突智能避让。发票 5% 增值税 OCR 抵扣。支持 Mac 本地离线大模型，隐私零外泄。',
-                btnApple: '前往 App Store 下载',
-                btnPrivacy: '查看隐私保护承诺',
-                metric1: '语音 3 秒极速拆解行动项',
-                metric2: 'Mac 本地离线大模型隐私',
-                metric3: '一键同步 Apple 提醒与日历',
-                metric4: '发票 5% 增值税抵扣',
-                featTag: '全维高管核心架构',
-                featHeading: '四大旗舰核心战力',
-                featSubheading: '彻底解放繁琐的行政日程与记账负担，让企业高管专注最高价值的决策。',
-                card1Pill: '战力 01 · 语音会议战情',
-                card1Title: '会议战情三件套',
-                card1Desc: '实时录音或音频导入，3 秒内自动输出结构化会议逐字稿、提取负责人与截止日、生成高管语气 Follow-up 信件，并一键自动同步至 Apple 原生提醒事项与日历。',
-                card1B1: '智能标注负责人与截止期限',
-                card1B2: '即时产出执行长级追踪信草稿',
-                card1B3: 'EventKit 原生同步（零手动复制）',
-                card2Pill: '战力 02 · 自适应时间轴',
-                card2Title: 'SynapseOS 动态日程',
-                card2Desc: '固定会议无法变动？SynapseOS 自动侦测日历冲突，在会议空档中智慧插入待办任务，并计算每日精力负荷仪表盘，搭配 25 分钟番茄钟沉浸专注。',
-                card2B1: '日历会议冲突智能避让引擎',
-                card2B2: '精力负荷实时监控仪表盘',
-                card2B3: '25 分钟沉浸式深度专注番茄钟',
-                card3Pill: '战力 03 · 报税视觉金库',
-                card3Title: 'SoloFinance 发票 OCR',
-                card3Desc: '差旅餐饮发票拍照，Apple Vision 端侧 1 秒精准读取商家、日期与金额，自动计入 5% 增值税抵扣额度，一键导出会计标准 PDF 与 CSV 报税明细。',
-                card3B1: 'Apple Vision 本机端侧 1 秒极速识别',
-                card3B2: '5% 增值税抵扣自动试算与累计',
-                card3B3: '会计师专用标准 PDF / CSV 导出',
-                card4Pill: '战力 04 · 本地数据主权',
-                card4Title: 'Mac 幕僚主机离线 AI',
-                card4Desc: 'iPhone 外出捕捉语音与单据，桌上 Mac 自动接管高负荷 AI 分析。支持 Apple Silicon 本地 Ollama 离线大模型，商业合同与机密会议永不上载第三方云端。',
-                card4B1: '100% 本地端离线大模型零外泄',
-                card4B2: 'Apple Silicon 神经网络引擎原生加速',
-                card4B3: '256 位硬件金库与生物识别保护',
-                secTag: '数据隐私自主架构',
-                secTitle: '从底层设计捍卫企业最高机密',
-                secDesc: '常规 AI 软件将语音与商业文件上传至多租户公有云，存在严重的泄露隐患。PaiRobot 采取本地优先架构，所有机密数据与单据牢牢锁在您的个人 Apple 设备中。',
-                secPoint1Title: '局域网点对点安全连接',
-                secPoint1Desc: 'iPhone 与 Mac 通过本地 Wi-Fi / LAN 加密传输，不经过任何云端中继。',
-                secPoint2Title: '严格遵循 Apple 沙盒隔离',
-                secPoint2Desc: '完全符合 Guideline 2.4.5(i)，采用 App-Scoped Bookmarks 与容器目录。',
-                secPoint3Title: '自带密钥 (BYOK) 架构',
-                secPoint3Desc: '若使用第三方大模型，API 密钥存放于本机硬件安全芯片，绝不上载本软件服务器。',
-                secPoint4Title: '绝不转售或训练用户数据',
-                secPoint4Desc: '零第三方追踪 SDK，零广告联盟回传，绝不将您的资料用于任何模型训练。',
-                dlTitle: 'iOS 与 macOS 双端同步升级',
-                dlSubtitle: '支持 Universal Purchase 通用购买，一次解锁 iPhone、iPad 与 Mac 完整功能。立即开启 30 天全功能免费体验。',
-                dlCta: '开启 30 天免费体验',
-                dlPrivacy: '查阅完整隐私政策',
-                footerFeat: '核心功能',
-                footerSec: '安全隐私',
-                footerPriv: '隐私政策'
-            },
-            'en': {
-                navFeatures: 'Features',
-                navSecurity: 'Local Privacy',
-                navPrivacy: 'Privacy Policy',
-                navCta: 'Get Started',
-                heroPill: 'v3.0 Major Release: Meeting Trio + Dynamic Timeline + Tax Vault',
-                heroTitlePrefix: 'Not Just Plain Text.',
-                heroTitleMain: 'Your Executive Personal AI Robot.',
-                heroSubtitle: 'Meeting voice to actions in 3 seconds. Automatic schedule collision avoidance. Receipt tax deduction OCR. 100% private Mac local AI on Apple Silicon.',
-                btnApple: 'Download on App Store',
-                btnPrivacy: 'View Privacy Commitment',
-                metric1: 'Audio to Action Items in 3s',
-                metric2: '100% Mac Local AI Privacy',
-                metric3: '1-Tap Apple Reminders & Calendar',
-                metric4: '5% Business Tax OCR Deduction',
-                featTag: 'Unified Executive Suite',
-                featHeading: 'Four Pillars of Executive Power',
-                featSubheading: 'Eliminate operational administrative overhead so leadership can focus entirely on strategic decision-making.',
-                card1Pill: 'Pillar 01 · Voice Intelligence',
-                card1Title: 'Meeting Intelligence Trio',
-                card1Desc: 'Capture audio in real time or import recordings. Within 3 seconds, PaiRobot delivers structured executive minutes, assigns action item owners and deadlines, drafts polished follow-up emails, and syncs directly to Apple Reminders and Calendar.',
-                card1B1: 'Instant Owner & Deadline Extraction',
-                card1B2: 'CEO Tone Follow-up Email Generator',
-                card1B3: 'EventKit Native Sync (0% manual copying)',
-                card2Pill: 'Pillar 02 · Adaptive Scheduling',
-                card2Title: 'SynapseOS Dynamic Timeline',
-                card2Desc: 'Fixed meetings in your calendar are immutable. SynapseOS inspects your schedule, warns of collision risks, and intelligently routes tasks into open focus blocks while tracking your daily energy workload to prevent executive fatigue.',
-                card2B1: 'Calendar Collision Avoidance Engine',
-                card2B2: 'Real-time Energy Load Percentage Gauge',
-                card2B3: '25-Minute Immersive Pomodoro Focus',
-                card3Pill: 'Pillar 03 · Vision Tax Vault',
-                card3Title: 'SoloFinance Vision OCR',
-                card3Desc: 'Snap receipts on business trips. Apple Vision scans vendor, date, and amount on-device in 1 second. Automatically classifies eligible 5% business tax deductions and produces CPA-compliant PDF and CSV reports for finance teams.',
-                card3B1: 'Apple Vision On-Device 1-Second Recognition',
-                card3B2: '5% Value-Added Tax Deductible Accounting',
-                card3B3: 'Official CPA-Ready PDF and CSV Export',
-                card4Pill: 'Pillar 04 · Sovereign Privacy',
-                card4Title: '100% Private Mac Host Local AI',
-                card4Desc: 'Pair your iPhone with your Mac desk host. Leverage Apple Silicon and local Ollama (Llama 3 / Mistral) for heavy AI analysis. Commercial contracts and strategic minutes never touch third-party cloud servers.',
-                card4B1: 'Zero Cloud Data Leaks Guaranteed',
-                card4B2: 'Local Ollama Neural Processing on Apple Silicon',
-                card4B3: '256-bit Secure Enclave Biometric Vault',
-                secTag: 'Privacy Sovereign Architecture',
-                secTitle: 'Enterprise Confidentiality by Design',
-                secDesc: 'Conventional AI apps route sensitive audio recordings and internal documents through multitenant public cloud servers, creating severe compliance risks. PaiRobot is built local-first: all sensitive audio, calendar items, and tax receipts remain strictly within your personal Apple devices.',
-                secPoint1Title: 'Local Peer-to-Peer Pairing',
-                secPoint1Desc: 'iPhone and Mac communicate over secure local Wi-Fi / LAN without cloud intermediaries.',
-                secPoint2Title: 'Apple App Sandbox Strict Isolation',
-                secPoint2Desc: 'Strict compliance with App Store Guideline 2.4.5(i) via App-Scoped Bookmarks.',
-                secPoint3Title: 'Bring Your Own Key (BYOK)',
-                secPoint3Desc: 'If using cloud LLMs, your personal API keys are encrypted locally and never sent to our servers.',
-                secPoint4Title: 'No User Data Resale or Mining',
-                secPoint4Desc: 'Zero tracking SDKs, zero data broker transmission, and zero model training on your data.',
-                dlTitle: 'Available on iOS & macOS',
-                dlSubtitle: 'Purchase once with Universal Purchase and deploy across your iPhone, iPad, and Mac. Start your 30-day full-feature free trial today.',
-                dlCta: 'Start 30-Day Free Trial',
-                dlPrivacy: 'Read Privacy Policy',
-                footerFeat: 'Features',
-                footerSec: 'Security',
-                footerPriv: 'Privacy Policy'
-            },
-            'ja': {
-                navFeatures: '機能一覧',
-                navSecurity: 'ローカル保護',
-                navPrivacy: 'プライバシーポリシー',
-                navCta: '今すぐ体験',
-                heroPill: 'v3.0 大型アップデート：会議戦情＋動的日程調整＋節税金庫',
-                heroTitlePrefix: '単なる文章生成ではありません。',
-                heroTitleMain: '経営者のための個人AI秘書。',
-                heroSubtitle: '会議音声を3秒でアクション項目に整理。予定衝突を自動回避。レシートOCRで税額控除を自動計算。Apple Silicon上のMacローカルAIで機密情報漏洩ゼロ。',
-                btnApple: 'App Storeからダウンロード',
-                btnPrivacy: 'プライバシーへの取り組み',
-                metric1: '3秒で音声をタスク分解',
-                metric2: 'MacローカルAI機密保持',
-                metric3: '純正リマインダー・カレンダー同期',
-                metric4: 'レシート5%税額控除計算',
-                featTag: '経営幹部向け統合設計',
-                featHeading: '4大コア機能',
-                featSubheading: '煩雑な管理業務や経費処理を徹底的に自動化し、リーダーシップが戦略的決定に専念できる環境を提供します。',
-                card1Pill: '機能 01 · 会議インテリジェンス',
-                card1Title: '会議戦情3点セット',
-                card1Desc: 'リアルタイム録音や音声ファイルを3秒で文字起こし。担当者と期限を自動抽出し、エグゼクティブフォローアップメールの下書きを即座に作成。Appleリマインダー・カレンダーへワンタップ登録。',
-                card1B1: '担当者と期日の自動分類',
-                card1B2: 'CEO向けフォローアップメール下書き',
-                card1B3: 'EventKit純正連携（手動コピー不要）',
-                card2Pill: '機能 02 · 自動日程調整',
-                card2Title: 'SynapseOS 動的タイムライン',
-                card2Desc: '確定済みの会議は変更できません。SynapseOSはカレンダーの重複を自動検知し、空き時間にタスクをスマートに配置。エネルギー負荷メーターと25分ポモドーロで過密日程を防ぎます。',
-                card2B1: '会議予定の自動衝突回避エンジン',
-                card2B2: 'リアルタイムエネルギー負荷モニター',
-                card2B3: '25分間の没頭ポモドーロ集中タイマー',
-                card3Pill: '機能 03 · 経費ビジョン金庫',
-                card3Title: 'SoloFinance レシートOCR',
-                card3Desc: '出張や会食のレシートを撮影するだけ。Apple Visionが店名・日付・金額を1秒で端末内認識。経費控除額を自動計算し、確定申告向けのPDFおよびCSVレポートを出力します。',
-                card3B1: 'Apple Visionによる1秒端末内認識',
-                card3B2: '税額控除の自動計算と年間積算',
-                card3B3: '税理士・経理提出用PDF/CSV出力',
-                card4Pill: '機能 04 · データ主権保護',
-                card4Title: 'MacホストローカルAI',
-                card4Desc: 'iPhoneで録音やレシートを取り込み、デスクのMacが負荷の高いローカルAI処理を代行。Apple Silicon上のOllamaにより、機密契約や会議情報が外部クラウドに漏れることはありません。',
-                card4B1: '100%オフライン大模型でクラウド漏洩ゼロ',
-                card4B2: 'Apple Silicon Neural Engineによる高速処理',
-                card4B3: '256ビット暗号化金庫と生体認証保護',
-                secTag: 'プライバシー主権設計',
-                secTitle: '企業の最高機密を保護する設計思想',
-                secDesc: '一般的なAIアプリは音声や機密文書をパブリッククラウドに送信するため重大なリスクを伴います。PaiRobotは完全ローカルファースト設計で、すべてのデータを個人のAppleデバイス内に厳重に保持します。',
-                secPoint1Title: 'LANローカル直接通信',
-                secPoint1Desc: 'iPhoneとMacは外部サーバーを経由せずローカルネットワークで安全に連携。',
-                secPoint2Title: 'Apple App Sandbox厳格準拠',
-                secPoint2Desc: 'ガイドライン 2.4.5(i) に準拠し、App-Scoped Bookmarksで安全にファイル管理。',
-                secPoint3Title: 'BYOK (自前のAPIキー) 方式',
-                secPoint3Desc: 'クラウドAIを使用する場合でも、APIキーは端末内に暗号化保存され当社には送信されません。',
-                secPoint4Title: 'ユーザーデータの売却・学習利用ゼロ',
-                secPoint4Desc: '広告追跡SDKなし、データ売却なし、お客様のデータによるモデル学習は行いません。',
-                dlTitle: 'iOSとmacOSで同時リリース',
-                dlSubtitle: 'ユニバーサル購入に対応し、iPhone・iPad・Macでシームレスにご利用いただけます。30日間の全機能無料トライアルを今すぐお試しください。',
-                dlCta: '30日間無料体験を開始',
-                dlPrivacy: 'プライバシーポリシーを見る',
-                footerFeat: '機能一覧',
-                footerSec: 'セキュリティ',
-                footerPriv: 'プライバシーポリシー'
-            },
-            'ko': {
-                navFeatures: '주요 기능',
-                navSecurity: '로컬 보안',
-                navPrivacy: '개인정보 처리방침',
-                navCta: '시작하기',
-                heroPill: 'v3.0 주요 업데이트: 회의 인텔리전스 + 스마트 타임라인 + 세무 금고',
-                heroTitlePrefix: '단순한 텍스트 작성을 넘어.',
-                heroTitleMain: '당신만을 위한 전속 AI 비서.',
-                heroSubtitle: '회의 음성을 3초 만에 실행 과제로 정리. 캘린더 일정 충돌 자동 회피. 영수증 5% 부가세 OCR 공제 계산. Apple Silicon 기반 Mac 로컬 AI로 완벽한 프라이버시 보호.',
-                btnApple: 'App Store에서 다운로드',
-                btnPrivacy: '개인정보 보호 선언 보기',
-                metric1: '3초 만에 음성을 과제로 분해',
-                metric2: '100% Mac 로컬 AI 프라이버시',
-                metric3: 'Apple 미리 알림 및 캘린더 원탭 동기화',
-                metric4: '영수증 5% 세금 공제 자동 계산',
-                featTag: '최고경영자 전용 통합 설계',
-                featHeading: '4대 핵심 업무 역량',
-                featSubheading: '반복적인 행정 업무와 영수증 처리 부담을 제로화하여 리더가 최고 가치의 의사결정에만 집중할 수 있도록 지원합니다.',
-                card1Pill: '역량 01 · 회의 인텔리전스',
-                card1Title: '회의 전술 3종 세트',
-                card1Desc: '실시간 녹음 또는 음성 파일 가져오기를 통해 3초 만에 구조화된 회의록 생성. 담당자 및 마감일을 추출하고 CEO 스타일 팔로업 이메일 초안 작성 후 Apple 미리 알림 및 캘린더에 원탭 등록.',
-                card1B1: '담당자 및 마감일 스마트 자동 추출',
-                card1B2: '즉시 발송 가능한 이사진 후속 이메일',
-                card1B3: 'EventKit 기본 연동 (수동 복사 불필요)',
-                card2Pill: '역량 02 · 스마트 일정 관리',
-                card2Title: 'SynapseOS 스마트 타임라인',
-                card2Desc: '고정 회의는 변경할 수 없습니다. SynapseOS는 캘린더 충돌을 자동 감지하여 빈 시간대에 업무를 최적으로 배치하며, 에너지 부하율 측정과 25분 뽀모도로 집중 모드를 제공합니다.',
-                card2B1: '캘린더 회의 충돌 방지 엔진',
-                card2B2: '실시간 업무 에너지 부하율 대시보드',
-                card2B3: '25분 몰입형 뽀모도로 집중 타이머',
-                card3Pill: '역량 03 · 세무 비전 금고',
-                card3Title: 'SoloFinance 영수증 OCR',
-                card3Desc: '출장 및 식대 영수증 촬영 시 Apple Vision이 1초 만에 상호, 날짜, 금액을 기기 내에서 인식. 5% 부가가치세 공제액을 자동 계산하고 세무 증빙용 PDF 및 CSV 보고서를 출력합니다.',
-                card3B1: 'Apple Vision 기기 내 1초 광학 인식',
-                card3B2: '5% 부가세 세금 공제 자동 계산 및 누적',
-                card3B3: '회계 증빙용 표준 PDF / CSV 내보내기',
-                card4Pill: '역량 04 · 로컬 데이터 주권',
-                card4Title: 'Mac 데스크 호스트 로컬 AI',
-                card4Desc: 'iPhone으로 외출 시 음성과 영수증을 캡처하고, 사무실의 Mac이 고부하 AI 분석을 전담합니다. Apple Silicon 상의 Ollama 연동으로 기업 기밀 계약서와 회의 내용이 클라우드로 유출되지 않습니다.',
-                card4B1: '100% 로컬 오프라인 대형 모델 유출 제로',
-                card4B2: 'Apple Silicon 신경망 엔진 기반 네이티브 가속',
-                card4B3: '256비트 하드웨어 보안 금고 및 생체 인증',
-                secTag: '프라이버시 주권 아키텍처',
-                secTitle: '기업 최고 기밀을 위한 보안 설계',
-                secDesc: '일반 AI 서비스는 음성과 문서를 퍼블릭 클라우드로 전송하여 심각한 유출 위험이 있습니다. PaiRobot은 로컬 우선 아키텍처를 채택하여 모든 중요 데이터가 개인 Apple 기기 안에만 안전하게 유지됩니다.',
-                secPoint1Title: '로컬 네트워크 P2P 직접 연동',
-                secPoint1Desc: 'iPhone과 Mac이 외부 서버 없이 로컬 Wi-Fi / LAN을 통해 암호화 연결됩니다.',
-                secPoint2Title: 'Apple 샌드박스 보안 규정 준수',
-                secPoint2Desc: '가이드라인 2.4.5(i)를 완벽 준수하며 App-Scoped Bookmarks로 안전하게 격리됩니다.',
-                secPoint3Title: 'BYOK (개인 API 키) 방식 지원',
-                secPoint3Desc: '클라우드 모델 사용 시에도 개인 API 키는 기기 내 보안 칩에만 암호화 저장됩니다.',
-                secPoint4Title: '사용자 데이터 판매 및 학습 배제',
-                secPoint4Desc: '추적 SDK 제로, 광고 데이터 전송 제로, 사용자 데이터를 AI 모델 훈련에 쓰지 않습니다.',
-                dlTitle: 'iOS 및 macOS 동시 출시',
-                dlSubtitle: '유니버설 구매(Universal Purchase)를 지원하여 iPhone, iPad, Mac 전 기기에서 한 번에 사용 가능합니다. 지금 30일 무료 체험을 시작하세요.',
-                dlCta: '30일 무료 체험 시작',
-                dlPrivacy: '개인정보 처리방침 전문 보기',
-                footerFeat: '주요 기능',
-                footerSec: '보안 안내',
-                footerPriv: '개인정보 처리방침'
-            }
-        };
-
-        function switchLanguage(lang) {
-            const data = translations[lang] || translations['en'];
-            
-            // Navigation
-            document.getElementById('nav-features').textContent = data.navFeatures;
-            document.getElementById('nav-security').textContent = data.navSecurity;
-            document.getElementById('nav-privacy').textContent = data.navPrivacy;
-            document.getElementById('nav-cta').textContent = data.navCta;
-
-            // Hero
-            document.getElementById('hero-pill').textContent = data.heroPill;
-            document.getElementById('hero-title-prefix').textContent = data.heroTitlePrefix;
-            document.getElementById('hero-title-main').textContent = data.heroTitleMain;
-            document.getElementById('hero-subtitle').textContent = data.heroSubtitle;
-            document.getElementById('btn-apple').textContent = data.btnApple;
-            document.getElementById('btn-privacy').textContent = data.btnPrivacy;
-
-            // Metrics
-            document.getElementById('metric-1').textContent = data.metric1;
-            document.getElementById('metric-2').textContent = data.metric2;
-            document.getElementById('metric-3').textContent = data.metric3;
-            document.getElementById('metric-4').textContent = data.metric4;
-
-            // Features Section
-            document.getElementById('feat-tag').textContent = data.featTag;
-            document.getElementById('feat-heading').textContent = data.featHeading;
-            document.getElementById('feat-subheading').textContent = data.featSubheading;
-
-            // Card 1
-            document.getElementById('card-1-pill').textContent = data.card1Pill;
-            document.getElementById('card-1-title').textContent = data.card1Title;
-            document.getElementById('card-1-desc').textContent = data.card1Desc;
-            document.getElementById('card-1-b1').textContent = data.card1B1;
-            document.getElementById('card-1-b2').textContent = data.card1B2;
-            document.getElementById('card-1-b3').textContent = data.card1B3;
-
-            // Card 2
-            document.getElementById('card-2-pill').textContent = data.card2Pill;
-            document.getElementById('card-2-title').textContent = data.card2Title;
-            document.getElementById('card-2-desc').textContent = data.card2Desc;
-            document.getElementById('card-2-b1').textContent = data.card2B1;
-            document.getElementById('card-2-b2').textContent = data.card2B2;
-            document.getElementById('card-2-b3').textContent = data.card2B3;
-
-            // Card 3
-            document.getElementById('card-3-pill').textContent = data.card3Pill;
-            document.getElementById('card-3-title').textContent = data.card3Title;
-            document.getElementById('card-3-desc').textContent = data.card3Desc;
-            document.getElementById('card-3-b1').textContent = data.card3B1;
-            document.getElementById('card-3-b2').textContent = data.card3B2;
-            document.getElementById('card-3-b3').textContent = data.card3B3;
-
-            // Card 4
-            document.getElementById('card-4-pill').textContent = data.card4Pill;
-            document.getElementById('card-4-title').textContent = data.card4Title;
-            document.getElementById('card-4-desc').textContent = data.card4Desc;
-            document.getElementById('card-4-b1').textContent = data.card4B1;
-            document.getElementById('card-4-b2').textContent = data.card4B2;
-            document.getElementById('card-4-b3').textContent = data.card4B3;
-
-            // Security Section
-            document.getElementById('sec-tag').textContent = data.secTag;
-            document.getElementById('sec-title').textContent = data.secTitle;
-            document.getElementById('sec-desc').textContent = data.secDesc;
-            document.getElementById('sec-point-1-title').textContent = data.secPoint1Title;
-            document.getElementById('sec-point-1-desc').textContent = data.secPoint1Desc;
-            document.getElementById('sec-point-2-title').textContent = data.secPoint2Title;
-            document.getElementById('sec-point-2-desc').textContent = data.secPoint2Desc;
-            document.getElementById('sec-point-3-title').textContent = data.secPoint3Title;
-            document.getElementById('sec-point-3-desc').textContent = data.secPoint3Desc;
-            document.getElementById('sec-point-4-title').textContent = data.secPoint4Title;
-            document.getElementById('sec-point-4-desc').textContent = data.secPoint4Desc;
-
-            // Download Section
-            document.getElementById('dl-title').textContent = data.dlTitle;
-            document.getElementById('dl-subtitle').textContent = data.dlSubtitle;
-            document.getElementById('dl-cta').textContent = data.dlCta;
-            document.getElementById('dl-privacy').textContent = data.dlPrivacy;
-
-            // Footer
-            document.getElementById('footer-feat').textContent = data.footerFeat;
-            document.getElementById('footer-sec').textContent = data.footerSec;
-            document.getElementById('footer-priv').textContent = data.footerPriv;
-        }
-
-        // Initialize with default or browser language
-        document.addEventListener('DOMContentLoaded', () => {
-            const userLang = navigator.language || navigator.userLanguage;
-            let target = 'zh-TW';
-            if (userLang.startsWith('en')) target = 'en';
-            else if (userLang === 'zh-CN' || userLang === 'zh-SG') target = 'zh-CN';
-            else if (userLang.startsWith('ja')) target = 'ja';
-            else if (userLang.startsWith('ko')) target = 'ko';
-
-            const selector = document.getElementById('lang-select');
-            if (selector) selector.value = target;
-            switchLanguage(target);
-        });
-    </script>
+    const select = document.getElementById("lang-select");
+    function resolveInitialLang() {
+      const p = new URLSearchParams(window.location.search).get("lang");
+      if (p && COPY[p]) return p;
+      const nav = (navigator.language || "en").toLowerCase();
+      if (nav.startsWith("zh-tw") || nav.startsWith("zh-hk") || nav.startsWith("zh-hant")) return "zh-Hant";
+      if (nav.startsWith("zh")) return "zh-Hans";
+      if (nav.startsWith("ja")) return "ja";
+      if (nav.startsWith("ko")) return "ko";
+      return "en";
+    }
+    function applyLang(code) {
+      const dict = COPY[code] || COPY.en;
+      document.documentElement.lang = code;
+      document.title = dict.title;
+      select.value = code;
+      for (const el of document.querySelectorAll("[data-i18n]")) {
+        const k = el.getAttribute("data-i18n");
+        if (dict[k]) el.textContent = dict[k];
+      }
+    }
+    select.addEventListener("change", (e) => {
+      const next = e.target.value;
+      applyLang(next);
+      const url = new URL(window.location.href);
+      url.searchParams.set("lang", next);
+      window.history.replaceState({}, "", url);
+    });
+    applyLang(resolveInitialLang());
+  </script>
 </body>
 </html>
